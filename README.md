@@ -2,6 +2,8 @@
 
 See the pitch from your seat before you book it. Fly into Gachibowli Stadium, Hyderabad, pick a stand, a block and a seat, then sit down and look around. Day or floodlights, desktop or phone.
 
+**Live: https://3d-stadium-xi.vercel.app**
+
 ![The stadium from above](preview/1-stadium.jpg)
 
 | Pick a seat | Floodlights |
