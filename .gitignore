@@ -1,0 +1,11 @@
+node_modules/
+dist/
+site/app.js
+shots/
+backup/
+ref/
+.vercel/
+.claude/
+.env*
+*.log
+__pycache__/

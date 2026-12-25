@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gachibowli Stadium: see your seat first</title>
+<meta name="description" content="Explore Gachibowli Stadium, Hyderabad in 3D. Pick a stand, a block and a seat, and see the pitch exactly as you would from there.">
+<meta name="theme-color" content="#1e2a78">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="load">
+<canvas id="scene" aria-label="3D model of Gachibowli Stadium. Use the stand buttons to explore without a mouse."></canvas>
+
+<header>
+  <a id="brand" href="#"><img src="assets/satg.webp" width="58" height="58" alt="Sports Authority of Telangana"><span><b>Gachibowli Stadium</b><i lang="te">గచ్చిబౌలి స్టేడియం</i></span></a>
+  <nav>
+    <button id="lights" class="lamp" aria-pressed="false"><span class="bulb" aria-hidden="true"></span>Floodlights</button>
+    <button id="about" class="chip">The ground</button>
+  </nav>
+</header>
+
+<section id="intro">
+  <h1>See the pitch from your seat</h1>
+  <p>Pick a stand, or scroll to fly in.</p>
+  <div id="stands">
+    <button data-stand="N"><b>North curve</b><em>from ₹299</em></button>
+    <button data-stand="E"><b>East stand</b><em>from ₹499</em></button>
+    <button data-stand="S"><b>South curve</b><em>from ₹299</em></button>
+    <button data-stand="W"><b>West block</b><em>from ₹999</em></button>
+    <button data-stand="L" class="lx"><b>Lounges</b><em>₹4,999</em></button>
+  </div>
+</section>
+
+<div id="foot"><div id="trail" role="navigation" aria-label="Where you are"></div><p id="hint"></p></div>
+<div id="map"><svg viewBox="-94 -136 188 272" role="group" aria-label="Block map"></svg></div>
+
+<div id="tip" aria-hidden="true"><canvas width="224" height="140"></canvas><span><b></b><i></i></span><em></em></div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<div id="ticket" role="dialog" aria-label="Your seat" hidden>
+  <div class="tilt"><div class="flipper">
+    <article class="face front">
+      <button class="shot" id="t-look"><canvas id="t-view" width="640" height="560"></canvas><span>Look around from here</span></button>
+      <div class="info">
+        <p id="t-stand"></p><h2 id="t-block"></h2>
+        <dl><div><dt>Row</dt><dd id="t-row"></dd></div><div><dt>Seat</dt><dd id="t-seat"></dd></div><div><dt>Gate</dt><dd id="t-gate"></dd></div></dl>
+        <button class="go" id="t-ok">Confirm ticket</button><button class="up" id="t-up"></button><button class="txt" id="t-back">Choose another seat</button>
+      </div>
+      <div class="stub"><svg id="t-bar" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"></svg><strong id="t-price"></strong></div>
+    </article>
+    <article class="face rear" inert>
+      <div class="shot"><canvas id="v-view" width="640" height="560"></canvas></div>
+      <div class="info">
+        <p>West block, behind the glass</p><h2>Lounges</h2>
+        <dl><div><dt>Seats</dt><dd>48</dd></div><div><dt>Chairs</dt><dd>Leather</dd></div><div><dt>Gate</dt><dd>4</dd></div></dl>
+        <button class="up" id="v-go">Choose a lounge seat</button><button class="txt" id="v-keep">Keep my seat</button>
+      </div>
+      <div class="stub"><svg id="v-bar" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"></svg><strong id="v-price"></strong></div>
+    </article>
+  </div></div>
+</div>
+<div id="shade"></div>
+<div id="zoom" aria-hidden="true"><i></i></div>
+
+<div id="viewbar">
+  <div class="plate"><span><b id="b-title"></b><i id="b-sub"></i></span><em id="b-price"></em></div>
+  <div class="acts"><button class="go" id="b-ok">Confirm ticket</button><button class="alt" id="b-back">Choose another seat</button></div>
+</div>
+
+<div id="done" role="dialog" aria-label="Ticket confirmed" hidden>
+  <div class="tilt"><article class="face">
+    <div class="shot"><canvas id="d-view" width="640" height="560"></canvas></div>
+    <div class="info"><p id="d-s"></p><h2 id="d-a"></h2><dl id="d-f"></dl><button class="go" id="d-save">Save ticket image</button><button class="txt" id="d-new">Pick another seat</button></div>
+    <div class="stub"><svg id="d-bar" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"></svg><strong id="d-p"></strong></div>
+  </article></div>
+</div>
+
+<p id="note">Concept site. Prices, blocks and tickets are samples.</p>
+
+<section id="sheet" role="dialog" aria-modal="true" aria-label="The ground" hidden>
+  <button id="s-close" class="chip">Close</button>
+  <figure class="hero"><img src="assets/ai-dusk.webp" alt="AI-generated picture of Gachibowli Stadium from the air at dusk, floodlights on" width="1536" height="1024"><figcaption>AI-generated picture</figcaption></figure>
+  <div class="txtcol">
+    <h2><span lang="te">గచ్చిబౌలి</span> Gachibowli</h2>
+    <p class="lead">A terracotta ring in the trees on Hyderabad’s western edge, next door to IIIT Hyderabad. It was built for the 2003 Afro-Asian Games and is now mostly a football ground.</p>
+    <p>Its full name is the G. M. C. Balayogi Athletic Stadium, after the Lok Sabha Speaker who died in 2002. The roof reaches 25 metres over the stands with no pillars in front of you, held back by the yellow steel you see outside.</p>
+  </div>
+  <table><caption class="sr">Stadium facts</caption><tbody>
+    <tr><th>Seats</th><td>18,000</td></tr><tr><th>Pitch</th><td>105 × 68 m, natural grass</td></tr><tr><th>Track</th><td>400 m, eight lanes, synthetic</td></tr><tr><th>Built</th><td>2002, for ₹35.3 crore</td></tr><tr><th>Run by</th><td>Sports Authority of Telangana</td></tr>
+  </tbody></table>
+  <div class="pics">
+    <figure class="w"><img loading="lazy" src="assets/west.webp" alt="The west block and pitch in daylight" width="1600" height="900"><figcaption>The west block holds the press box, VIP lounges and dressing rooms.</figcaption></figure>
+    <figure class="w"><img loading="lazy" src="assets/pano.webp" alt="The pitch and the ceremonial torch tower in the east opening" width="1024" height="484"><figcaption>The gap in the east roof frames the ceremonial torch tower.</figcaption></figure>
+    <figure><img loading="lazy" src="assets/aerial.webp" alt="Gachibowli Stadium from the air, its terracotta roof ringed by trees" width="1200" height="900"><figcaption>The real roof from the air, ringed by trees.</figcaption></figure>
+    <figure><img loading="lazy" src="assets/night.webp" alt="The stadium under four floodlight masts at night" width="600" height="448"><figcaption>Four masts light it for evening kick-offs.</figcaption></figure>
+    <figure><img loading="lazy" src="assets/seats.webp" alt="Yellow and green seats below the west wall" width="1200" height="675"><figcaption>Yellow and green seats in the west.</figcaption></figure>
+    <figure class="w"><img loading="lazy" src="assets/ai-lounge.webp" alt="AI-generated picture of a VIP lounge with leather armchairs facing the pitch at dusk" width="1536" height="1024"><figcaption>How a lounge could look. AI-generated picture.</figcaption></figure>
+    <figure class="w"><img loading="lazy" src="assets/ai-match.webp" alt="AI-generated picture of a night match in front of a full crowd" width="1536" height="1024"><figcaption>How a full house could look. AI-generated picture.</figcaption></figure>
+  </div>
+  <div class="txtcol">
+    <h3>A record that wasn’t sport</h3>
+    <p>On 26 December 2010 about 2,800 Kuchipudi dancers performed here together and entered the Guinness World Records.</p>
+    <p class="acts"><button class="go" id="s-pick">Pick a seat</button><a class="alt" href="https://www.google.com/maps/search/?api=1&query=Gachibowli+Stadium+Hyderabad" target="_blank" rel="noopener">Get directions</a></p>
+    <p class="cred">Photos: The Siasat Daily, Indian Super League, Azgar Khan (CC BY-SA 2.0, Wikimedia Commons), Tripadvisor traveller, AIFF. The stadium views on the main screen are AI-generated: ChatGPT turned renders of this site’s 3D model into photos, which are laid back over the model. The sky, tree line, some surfaces and the pictures marked AI-generated were made the same way. Facts from Wikipedia. Logo belongs to the Sports Authority of Telangana, which has not endorsed this concept.</p>
+  </div>
+</section>
+
+<div id="load"><img src="assets/satg.webp" width="96" height="96" alt=""><span><i></i></span><p>Marking out the pitch</p></div>
+<div id="nogl"><p>This page draws the stadium in 3D and your browser has WebGL turned off. Turn on hardware acceleration in its settings, then reload.</p></div>
+<script src="app.js" defer></script>
+</body>
+</html>

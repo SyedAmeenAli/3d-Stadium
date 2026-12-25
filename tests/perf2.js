@@ -1,0 +1,5 @@
+await open(); await idle(); console.log('load',JSON.stringify(await ev(()=>__marks)));
+const P=async(n)=>console.log(n,await ev(()=>{const m=[...__stats.ms].sort((a,b)=>a-b);__stats.ms.length=0;return `frames ${m.length} median ${m[m.length>>1]?.toFixed(1)} p95 ${m[Math.floor(m.length*.95)]?.toFixed(1)} worst ${m.at(-1)?.toFixed(0)} dpr ${__stats.move.toFixed(2)}`}));
+await ev(()=>{__stats.ms.length=0}); await g.mouse.move(980,240);
+for(let i=0;i<3;i++){await g.mouse.wheel({deltaY:-100});await s(70);} await s(900); await P('zoom in home'); for(let i=0;i<5;i++){await g.mouse.wheel({deltaY:-100});await s(70);} await idle(); await P('dive to stand');
+for(let i=0;i<40;i++){await g.mouse.move(400+i*20,500);await s(16);} await P('hover stand'); await ev(()=>__app.openBlock(2)); await idle(); await P('dive to block'); await ev(()=>__app.setNight(true)); await s(1500); await P('floodlights'); await ev(()=>__app.home()); await idle(); await P('night home flight'); await ev(()=>__app.setNight(false)); await s(1500); await P('back to day');
